@@ -31,6 +31,9 @@
         "tiktok:all":      "php src/tiktok/search.php --all",
         "tiktok:all:skip": "php src/tiktok/search.php --all --skip-post-api",
 
+        "all":      "bash -c 'php src/x/search.php --all & php src/facebook/search.php --all & php src/instagram/search.php --all & php src/tiktok/search.php --all & wait'",
+        "all:skip": "bash -c 'php src/x/search.php --all --skip-post-api & php src/facebook/search.php --all --skip-post-api & php src/instagram/search.php --all --skip-post-api & php src/tiktok/search.php --all --skip-post-api & wait'",
+
         "stats": "php src/stats/usage.php"
     }
 }

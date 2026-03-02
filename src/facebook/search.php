@@ -314,7 +314,12 @@ foreach ($clips as $clip) {
         ];
 
         $basePath          = 'https://api.data365.co/v1.1/facebook/search/' . rawurlencode($keyword) . '/posts/latest';
-        $commonQueryParams = ['access_token' => $accessToken, 'max_posts' => 100];
+        $commonQueryParams = [
+            'access_token' => $accessToken,
+            'max_posts'    => 100,
+            'from_date'    => date('Y-m-d', strtotime('-1 month')),
+            'to_date'      => date('Y-m-d', strtotime('now')),
+        ];
         $startedAt         = date('Y-m-d H:i:s');
         $totalStart        = microtime(true);
         $clipStatus        = 'error';

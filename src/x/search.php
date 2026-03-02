@@ -328,6 +328,8 @@ foreach ($clips as $clip) {
         'keywords'     => $query,
         'search_type'  => 'top',
         'max_posts'    => 100,
+        'from_date'    => date('Y-m-d', strtotime('-1 month')),
+        'to_date'      => date('Y-m-d', strtotime('now')),
     ];
 
     $startedAt   = date('Y-m-d H:i:s');

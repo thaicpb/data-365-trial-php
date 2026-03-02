@@ -314,7 +314,7 @@ foreach ($clips as $clip) {
         ];
 
         $sortType   = 'relevance';
-        $datePosted = 'all';
+        $datePosted = 'past_month';
 
         $updateParams = [
             'access_token'  => $accessToken,
