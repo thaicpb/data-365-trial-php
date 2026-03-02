@@ -141,16 +141,15 @@ function writeConsolidatedResult(
 // Stats & usage tracking
 // ---------------------------------------------------------------------------
 
-function fetchStatsSnapshot(string $accessToken): ?array
+function fetchStatsSnapshot(string $accessToken, string $service): ?array
 {
-    $today = date('Y-m-d');
     try {
         $resp = requestJson('GET', 'https://api.data365.co/v1.1/stats/usage', [
             'access_token' => $accessToken,
-            'from_date'    => $today,
-            'to_date'      => $today,
+            'from_date'    => date('Y-m-d', strtotime('-1 month')),
+            'to_date'      => date('Y-m-d', strtotime('+1 day')),
         ]);
-        return $resp['data'] ?? null;
+        return $resp['data']['services'][$service]['summary'] ?? ['total_credits' => 0, 'total_tasks_finished' => 0];
     } catch (RuntimeException) {
         return null;
     }
@@ -298,7 +297,7 @@ echo ($runAll ? "Running all " . count($clips) . " clips" : "Running 1 random cl
 
 $batchStartAt = date('Y-m-d H:i:s');
 $batchStart   = microtime(true);
-$statsBefore  = fetchStatsSnapshot($accessToken);
+$statsBefore  = fetchStatsSnapshot($accessToken, 'facebook');
 $clipResults  = [];
 
 foreach ($clips as $clip) {
@@ -351,13 +350,18 @@ foreach ($clips as $clip) {
 }
 
 $batchTotalMs = (int) round((microtime(true) - $batchStart) * 1000);
-$statsAfter   = fetchStatsSnapshot($accessToken);
+$statsAfter    = fetchStatsSnapshot($accessToken, 'facebook');
+$creditsUsed   = ($statsAfter['total_credits'] ?? 0) - ($statsBefore['total_credits'] ?? 0);
+$tasksFinished = ($statsAfter['total_tasks_finished'] ?? 0) - ($statsBefore['total_tasks_finished'] ?? 0);
 appendUsageRecord('facebook', [
     'run_at'          => $batchStartAt,
     'total_ms'        => $batchTotalMs,
     'clips_processed' => count($clips),
+    'credits_used'    => $creditsUsed,
+    'tasks_finished'  => $tasksFinished,
     'stats_before'    => $statsBefore,
     'stats_after'     => $statsAfter,
     'clip_results'    => $clipResults,
 ]);
+echo "Credits used this batch: {$creditsUsed} (tasks: {$tasksFinished})\n";
 echo "Usage appended to usages/facebook_api_usage.json\n";
