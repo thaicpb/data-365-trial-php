@@ -1,0 +1,7 @@
+{
+  "search_request": "simple keyword",
+  "search_type": "latest",
+  "query": "optional advanced filter",
+  "from_date": "2026-01-01",
+  "to_date": "2026-02-28"
+}

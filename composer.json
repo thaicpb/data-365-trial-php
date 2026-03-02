@@ -1,0 +1,36 @@
+{
+    "config": {
+        "process-timeout": 0
+    },
+    "require": {
+        "guzzlehttp/guzzle": "^7.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "*"
+    },
+    "scripts": {
+        "test": "phpunit",
+
+        "facebook":          "php src/facebook/search.php",
+        "facebook:skip":     "php src/facebook/search.php --skip-post-api",
+        "facebook:all":      "php src/facebook/search.php --all",
+        "facebook:all:skip": "php src/facebook/search.php --all --skip-post-api",
+
+        "x":          "php src/x/search.php",
+        "x:skip":     "php src/x/search.php --skip-post-api",
+        "x:all":      "php src/x/search.php --all",
+        "x:all:skip": "php src/x/search.php --all --skip-post-api",
+
+        "instagram":          "php src/instagram/search.php",
+        "instagram:skip":     "php src/instagram/search.php --skip-post-api",
+        "instagram:all":      "php src/instagram/search.php --all",
+        "instagram:all:skip": "php src/instagram/search.php --all --skip-post-api",
+
+        "tiktok":          "php src/tiktok/search.php",
+        "tiktok:skip":     "php src/tiktok/search.php --skip-post-api",
+        "tiktok:all":      "php src/tiktok/search.php --all",
+        "tiktok:all:skip": "php src/tiktok/search.php --all --skip-post-api",
+
+        "stats": "php src/stats/usage.php"
+    }
+}
