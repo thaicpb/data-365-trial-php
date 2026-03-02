@@ -6,7 +6,7 @@
         "guzzlehttp/guzzle": "^7.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "*"
+        "phpunit/phpunit": "^11.5"
     },
     "scripts": {
         "test": "phpunit",

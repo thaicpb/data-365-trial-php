@@ -138,6 +138,35 @@ function writeConsolidatedResult(
 }
 
 // ---------------------------------------------------------------------------
+// Stats & usage tracking
+// ---------------------------------------------------------------------------
+
+function fetchStatsSnapshot(string $accessToken): ?array
+{
+    $today = date('Y-m-d');
+    try {
+        $resp = requestJson('GET', 'https://api.data365.co/v1.1/stats/usage', [
+            'access_token' => $accessToken,
+            'from_date'    => $today,
+            'to_date'      => $today,
+        ]);
+        return $resp['data'] ?? null;
+    } catch (RuntimeException) {
+        return null;
+    }
+}
+
+function appendUsageRecord(string $platform, array $record): void
+{
+    $dir = __DIR__ . '/../../usages';
+    @mkdir($dir, 0755, true);
+    $path     = $dir . '/' . $platform . '_api_usage.json';
+    $existing = file_exists($path) ? (json_decode(file_get_contents($path), true) ?? []) : [];
+    $existing[] = $record;
+    file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+}
+
+// ---------------------------------------------------------------------------
 // Clips (from CSV)
 // ---------------------------------------------------------------------------
 
@@ -218,15 +247,23 @@ function callApi2CheckStatus(array $queryParams): string
 function callApi3FetchItems(array $queryParams): void
 {
     global $httpStats;
-    $httpStats['result'] = requestJson('GET', 'https://api.data365.co/v1.1/tiktok/search/post/items', $queryParams);
+    $resp  = requestJson('GET', 'https://api.data365.co/v1.1/tiktok/search/post/items', $queryParams);
+    $items = $resp['data']['items'] ?? [];
+    $httpStats['result'] = array_map(fn($item) => [
+        'id'         => $item['id'],
+        'text'       => $item['text'] ?? null,
+        'created_at' => $item['created_time'] ?? null,
+        'url'        => 'https://www.tiktok.com/@' . ($item['author_username'] ?? '') . '/video/' . ($item['id'] ?? ''),
+    ], $items);
 }
 
 // ---------------------------------------------------------------------------
 // Log file — all echo output is written to file instead of screen
 // ---------------------------------------------------------------------------
 
-@mkdir(__DIR__ . '/results', 0755, true);
-$logPath = __DIR__ . '/results/run_' . date('Ymd_His') . '.log';
+$runDir  = __DIR__ . '/results/' . date('Ymd_His');
+@mkdir($runDir, 0755, true);
+$logPath = $runDir . '/run.log';
 $logFh   = fopen($logPath, 'w');
 
 ob_start(function (string $buffer) use ($logFh): string {
@@ -258,6 +295,11 @@ if (!$runAll) {
 }
 
 echo ($runAll ? "Running all " . count($clips) . " clips" : "Running 1 random clip") . " from clips.csv\n";
+
+$batchStartAt = date('Y-m-d H:i:s');
+$batchStart   = microtime(true);
+$statsBefore  = fetchStatsSnapshot($accessToken);
+$clipResults  = [];
 
 foreach ($clips as $clip) {
     $clipId = $clip['id'];
@@ -294,16 +336,17 @@ foreach ($clips as $clip) {
         ];
 
         $itemsParams = [
-            'access_token'  => $accessToken,
-            'keywords'      => $keyword,
-            'sort_type'     => $sortType,
-            'date_posted'   => $datePosted,
-            'order_by'      => 'id_desc',
-            'max_page_size' => 25,
+            'access_token' => $accessToken,
+            'keywords'     => $keyword,
+            'sort_type'    => $sortType,
+            'date_posted'  => $datePosted,
+            'order_by'     => 'id_desc',
+            'max_posts'    => 100,
         ];
 
         $startedAt  = date('Y-m-d H:i:s');
         $totalStart = microtime(true);
+        $clipStatus = 'error';
 
         try {
             if (!$skipPostApi) {
@@ -312,8 +355,8 @@ foreach ($clips as $clip) {
                 echo "Skipping API 1 (post update) due to --skip-post-api flag.\n";
             }
 
-            $status = callApi2CheckStatus($statusParams);
-            if ($status !== 'finished') {
+            $clipStatus = callApi2CheckStatus($statusParams);
+            if ($clipStatus !== 'finished') {
                 continue;
             }
 
@@ -321,13 +364,26 @@ foreach ($clips as $clip) {
         } catch (RuntimeException $e) {
             fwrite(STDERR, "\033[31mError [#{$clipId}: {$keyword}]:\033[0m " . $e->getMessage() . "\n");
         } finally {
-            $totalMs = (int) round((microtime(true) - $totalStart) * 1000);
+            $totalMs   = (int) round((microtime(true) - $totalStart) * 1000);
             $logParams = array_diff_key($updateParams, ['access_token' => '']);
             writeConsolidatedResult(
                 $httpStats, $logParams, 'tiktok', $clipId, $keyword,
-                $startedAt, $totalMs, __DIR__ . '/results'
+                $startedAt, $totalMs, $runDir
             );
+            $clipResults[] = ['clip_id' => $clipId, 'keyword' => $keyword, 'status' => $clipStatus, 'total_ms' => $totalMs];
             ob_flush();
         }
     }
 }
+
+$batchTotalMs = (int) round((microtime(true) - $batchStart) * 1000);
+$statsAfter   = fetchStatsSnapshot($accessToken);
+appendUsageRecord('tiktok', [
+    'run_at'          => $batchStartAt,
+    'total_ms'        => $batchTotalMs,
+    'clips_processed' => count($clips),
+    'stats_before'    => $statsBefore,
+    'stats_after'     => $statsAfter,
+    'clip_results'    => $clipResults,
+]);
+echo "Usage appended to usages/tiktok_api_usage.json\n";

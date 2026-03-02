@@ -138,6 +138,35 @@ function writeConsolidatedResult(
 }
 
 // ---------------------------------------------------------------------------
+// Stats & usage tracking
+// ---------------------------------------------------------------------------
+
+function fetchStatsSnapshot(string $accessToken): ?array
+{
+    $today = date('Y-m-d');
+    try {
+        $resp = requestJson('GET', 'https://api.data365.co/v1.1/stats/usage', [
+            'access_token' => $accessToken,
+            'from_date'    => $today,
+            'to_date'      => $today,
+        ]);
+        return $resp['data'] ?? null;
+    } catch (RuntimeException) {
+        return null;
+    }
+}
+
+function appendUsageRecord(string $platform, array $record): void
+{
+    $dir = __DIR__ . '/../../usages';
+    @mkdir($dir, 0755, true);
+    $path     = $dir . '/' . $platform . '_api_usage.json';
+    $existing = file_exists($path) ? (json_decode(file_get_contents($path), true) ?? []) : [];
+    $existing[] = $record;
+    file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+}
+
+// ---------------------------------------------------------------------------
 // Clips (from CSV)
 // ---------------------------------------------------------------------------
 
@@ -218,15 +247,23 @@ function callApi2CheckStatus(string $basePath, array $commonQueryParams): string
 function callApi3FetchPosts(string $basePath, array $commonQueryParams): void
 {
     global $httpStats;
-    $httpStats['result'] = requestJson('GET', $basePath . '/posts', $commonQueryParams);
+    $resp  = requestJson('GET', $basePath . '/posts', $commonQueryParams);
+    $items = $resp['data']['items'] ?? [];
+    $httpStats['result'] = array_map(fn($item) => [
+        'id'         => $item['id'],
+        'text'       => $item['text'] ?? null,
+        'created_at' => $item['created_time'] ?? null,
+        'url'        => 'https://www.facebook.com/' . ($item['author_username'] ?? '') . '/posts/' . ($item['id'] ?? ''),
+    ], $items);
 }
 
 // ---------------------------------------------------------------------------
 // Log file — all echo output is written to file instead of screen
 // ---------------------------------------------------------------------------
 
-@mkdir(__DIR__ . '/results', 0755, true);
-$logPath = __DIR__ . '/results/run_' . date('Ymd_His') . '.log';
+$runDir  = __DIR__ . '/results/' . date('Ymd_His');
+@mkdir($runDir, 0755, true);
+$logPath = $runDir . '/run.log';
 $logFh   = fopen($logPath, 'w');
 
 ob_start(function (string $buffer) use ($logFh): string {
@@ -259,6 +296,11 @@ if (!$runAll) {
 
 echo ($runAll ? "Running all " . count($clips) . " clips" : "Running 1 random clip") . " from clips.csv\n";
 
+$batchStartAt = date('Y-m-d H:i:s');
+$batchStart   = microtime(true);
+$statsBefore  = fetchStatsSnapshot($accessToken);
+$clipResults  = [];
+
 foreach ($clips as $clip) {
     $clipId = $clip['id'];
 
@@ -272,9 +314,10 @@ foreach ($clips as $clip) {
         ];
 
         $basePath          = 'https://api.data365.co/v1.1/facebook/search/' . rawurlencode($keyword) . '/posts/latest';
-        $commonQueryParams = ['access_token' => $accessToken];
+        $commonQueryParams = ['access_token' => $accessToken, 'max_posts' => 100];
         $startedAt         = date('Y-m-d H:i:s');
         $totalStart        = microtime(true);
+        $clipStatus        = 'error';
 
         try {
             if (!$skipPostApi) {
@@ -283,20 +326,33 @@ foreach ($clips as $clip) {
                 echo "Skipping API 1 (post update) due to --skip-post-api flag.\n";
             }
 
-            $status = callApi2CheckStatus($basePath, $commonQueryParams);
-            if ($status === 'finished') {
+            $clipStatus = callApi2CheckStatus($basePath, $commonQueryParams);
+            if ($clipStatus === 'finished') {
                 callApi3FetchPosts($basePath, $commonQueryParams);
             }
         } catch (RuntimeException $e) {
             fwrite(STDERR, "\033[31mError [#{$clipId}: {$keyword}]:\033[0m " . $e->getMessage() . "\n");
         } finally {
-            $totalMs = (int) round((microtime(true) - $totalStart) * 1000);
-            $logParams = ['keywords' => $keyword, 'search_type' => 'latest'];
+            $totalMs   = (int) round((microtime(true) - $totalStart) * 1000);
+            $logParams = ['keywords' => $keyword, 'search_type' => 'latest', 'max_posts' => 100];
             writeConsolidatedResult(
                 $httpStats, $logParams, 'facebook', $clipId, $keyword,
-                $startedAt, $totalMs, __DIR__ . '/results'
+                $startedAt, $totalMs, $runDir
             );
+            $clipResults[] = ['clip_id' => $clipId, 'keyword' => $keyword, 'status' => $clipStatus, 'total_ms' => $totalMs];
             ob_flush();
         }
     }
 }
+
+$batchTotalMs = (int) round((microtime(true) - $batchStart) * 1000);
+$statsAfter   = fetchStatsSnapshot($accessToken);
+appendUsageRecord('facebook', [
+    'run_at'          => $batchStartAt,
+    'total_ms'        => $batchTotalMs,
+    'clips_processed' => count($clips),
+    'stats_before'    => $statsBefore,
+    'stats_after'     => $statsAfter,
+    'clip_results'    => $clipResults,
+]);
+echo "Usage appended to usages/facebook_api_usage.json\n";
