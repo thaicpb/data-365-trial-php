@@ -228,7 +228,7 @@ function callApi2CheckStatus(array $queryParams): string
 
         if ($status === 'created' || $status === 'pending') {
             $apiCallNumber++;
-            sleep(1);
+            sleep(5);
             continue;
         }
 
@@ -265,21 +265,8 @@ function callApi3FetchPosts(array $queryParams): void
 // Log file — all echo output is written to file instead of screen
 // ---------------------------------------------------------------------------
 
-$runDir  = __DIR__ . '/results/' . date('Ymd_His');
+$runDir = __DIR__ . '/results/' . date('Ymd_His');
 @mkdir($runDir, 0755, true);
-$logPath = $runDir . '/run.log';
-$logFh   = fopen($logPath, 'w');
-
-ob_start(function (string $buffer) use ($logFh): string {
-    fwrite($logFh, $buffer);
-    return '';
-});
-
-register_shutdown_function(function () use ($logFh, $logPath): void {
-    ob_end_flush();
-    fclose($logFh);
-    fwrite(STDOUT, "Log: {$logPath}\n");
-});
 
 // ---------------------------------------------------------------------------
 // Main
@@ -355,8 +342,7 @@ foreach ($clips as $clip) {
             $httpStats, $logParams, 'x', $clipId, $query,
             $startedAt, $totalMs, $runDir
         );
-        $clipResults[] = ['clip_id' => $clipId, 'query' => $query, 'status' => $clipStatus, 'total_ms' => $totalMs];
-        ob_flush();
+        $clipResults[] = ['clip_id' => $clipId, 'query' => $query, 'status' => $clipStatus, 'total_ms' => $totalMs, 'result_count' => count($httpStats['result'] ?? [])];
     }
 }
 
@@ -376,3 +362,16 @@ appendUsageRecord('x', [
 ]);
 echo "Credits used this batch: {$creditsUsed} (tasks: {$tasksFinished})\n";
 echo "Usage appended to usages/x_api_usage.json\n";
+file_put_contents(
+    $runDir . '/summary.json',
+    json_encode([
+        'platform'             => 'x',
+        'run_at'               => $batchStartAt,
+        'total_ms'             => $batchTotalMs,
+        'clips_processed'      => count($clipResults),
+        'total_credits_used'   => $creditsUsed,
+        'total_tasks_finished' => $tasksFinished,
+        'clip_results'         => $clipResults,
+    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+);
+echo "Summary saved to summary.json\n";

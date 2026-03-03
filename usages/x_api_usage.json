@@ -1,0 +1,253 @@
+[
+    {
+        "run_at": "2026-03-02 11:49:38",
+        "total_ms": 585824,
+        "clips_processed": 21,
+        "credits_used": 0,
+        "tasks_finished": 0,
+        "stats_before": {
+            "total_credits": 17407,
+            "total_tasks_finished": 410
+        },
+        "stats_after": {
+            "total_credits": 17407,
+            "total_tasks_finished": 410
+        },
+        "clip_results": [
+            {
+                "clip_id": "36564",
+                "query": "(\"健康家族\" \"働き方改革\" \"共働き\")",
+                "status": "finished",
+                "total_ms": 15935,
+                "result_count": 3
+            },
+            {
+                "clip_id": "36563",
+                "query": "(\"きまぐれクック\" \"ふくや\") OR (\"真ふぐ寿司\" \"ふくや\") OR (\"真ふぐ寿司\" \"きまぐれクック\") OR (\"真ふぐめんたい寿司\" \"ふくや\") OR (\"真ふぐめんたい寿司\" \"きまぐれクック\")",
+                "status": "finished",
+                "total_ms": 21860,
+                "result_count": 24
+            },
+            {
+                "clip_id": "36562",
+                "query": "(\"アナスタシア\" \"ミアレ\")",
+                "status": "finished",
+                "total_ms": 15027,
+                "result_count": 1
+            },
+            {
+                "clip_id": "36561",
+                "query": "\"ヴォ―ロラン新発売\" OR \"シャブリジェンヌ\" OR \"シャブリジェンヌ新発売\"",
+                "status": "finished",
+                "total_ms": 14719,
+                "result_count": 2
+            },
+            {
+                "clip_id": "36560",
+                "query": "(\"もうカードを忘れない！ポイントもクーポンもスマホひとつでOK\" \"青木フルーツ\" \"ブランド別の公式アプリを2/27より提供開始\") OR (\"青木フルーツ\" \"アプリ\") OR (\"果汁工房果琳\" \"アプリ\") OR (\"フルーツピークス\" \"アプリ\") OR (\"フルーツショップ青木\" \"アプリ\")",
+                "status": "finished",
+                "total_ms": 15170,
+                "result_count": 9
+            },
+            {
+                "clip_id": "36559",
+                "query": "\"アイティフォー\"",
+                "status": "finished",
+                "total_ms": 39580,
+                "result_count": 25
+            },
+            {
+                "clip_id": "36558",
+                "query": "\"セントレジス\" OR \"セントレジスホテル大阪\" OR \"セントレジス大阪\"",
+                "status": "finished",
+                "total_ms": 32254,
+                "result_count": 25
+            },
+            {
+                "clip_id": "36557",
+                "query": "(\"メタモルフォーシス\" \"新発売\") OR (\"プリモシッチ\" \"新発売\") OR (\"モトックス\" \"メタモルフォーシス\")",
+                "status": "finished",
+                "total_ms": 16409,
+                "result_count": 1
+            },
+            {
+                "clip_id": "36556",
+                "query": "(\"satonoka\" \"田舎で暮らそう\") OR (\"日本デジタル配信\" \"田舎で暮らそう\") OR (\"南伊勢町\" \"田舎で暮らそう\") OR (\"南伊勢\" \"田舎で暮らそう\") OR (\"南伊勢\" \"satonoka\")",
+                "status": "finished",
+                "total_ms": 14416,
+                "result_count": 3
+            },
+            {
+                "clip_id": "36555",
+                "query": "(\"Mr.都市伝説\" \"関暁夫の緊急用だしカレー\") OR (\"株式会社ウィルビー\" \"だしカレー\")",
+                "status": "finished",
+                "total_ms": 15819,
+                "result_count": 0
+            },
+            {
+                "clip_id": "36554",
+                "query": "\"習慣辞典\" OR \"やってよかった\" OR \"習慣事典\"",
+                "status": "finished",
+                "total_ms": 40613,
+                "result_count": 25
+            },
+            {
+                "clip_id": "36553",
+                "query": "(\"LiKEY\" \"BEAUTY\") OR (\"megu\" \"YUZUKO\") OR \"クリーミーリップティント\" OR \"ウォータリージューシープランパー\" OR \"LiKEY\" -\"asmi\"",
+                "status": "finished",
+                "total_ms": 77836,
+                "result_count": 25
+            },
+            {
+                "clip_id": "36552",
+                "query": "\"SDS\" OR \"SDS作成ツール\" OR \"SDS作成代行\" OR \"SDS管理\"",
+                "status": "finished",
+                "total_ms": 51814,
+                "result_count": 25
+            },
+            {
+                "clip_id": "36551",
+                "query": "(\"ナレソメ\" \"ルクア\") OR (\"ルクア\" \"トキメキシャッフル\")",
+                "status": "finished",
+                "total_ms": 17279,
+                "result_count": 1
+            },
+            {
+                "clip_id": "36550",
+                "query": "\"ランダバウト\" OR \"LANDABOUT\" OR (\"モンタン\" \"博多\") OR \"リノベーション協議会\" OR (\"montan\" \"博多\")",
+                "status": "finished",
+                "total_ms": 21298,
+                "result_count": 22
+            },
+            {
+                "clip_id": "36549",
+                "query": "(\"FLIE\" \"不動産\") OR \"スマビュー\" OR \"Smaview\" OR \"再生住宅パートナー\" OR \"リコシス\" -\"フライヤー\" -\"チラシ\" -\"時計\" -\"ファッション\" -\"楽曲\"",
+                "status": "finished",
+                "total_ms": 15549,
+                "result_count": 9
+            },
+            {
+                "clip_id": "36548",
+                "query": "\"再生住宅パートナー\" OR (\"フリエ\" \"不動産\") OR (\"FLIE\" \"不動産\") OR \"スマビュー\" OR \"Smaview\" -\"フライヤー\" -\"時計\" -\"チラシ\" -\"ファッション\" -\"楽曲\"",
+                "status": "finished",
+                "total_ms": 16039,
+                "result_count": 9
+            },
+            {
+                "clip_id": "36547",
+                "query": "\"ノーテッドコレクション\" OR (\"Noted\" \"Collection\" \"IHG\") OR \"ノ－テッドコレクション&trade;\" OR (\"Noted\" \"Collection&trade;\" \"IHG\") OR (\"IHGホテルズ＆リゾーツ、\" \"新たなプレミアム・コレクションブランド\" \"Noted\" \"Collection&trade;（ノ－テッドコレクション&trade;）を発表\")",
+                "status": "finished",
+                "total_ms": 30127,
+                "result_count": 25
+            },
+            {
+                "clip_id": "36546",
+                "query": "\"ナハト\" OR \"株式会社ナハト\" OR \"インフルエンサーマーケティング\" OR \"SNSマーケティング\" OR \"成果報酬型広告\"",
+                "status": "finished",
+                "total_ms": 46690,
+                "result_count": 25
+            },
+            {
+                "clip_id": "36545",
+                "query": "\"鉄コレポケット\" OR (\"鉄コレポケット\" \"トミーテック\")",
+                "status": "finished",
+                "total_ms": 50792,
+                "result_count": 25
+            },
+            {
+                "clip_id": "36544",
+                "query": "(\"MOVIX日吉津\" \"営業再開\") OR (\"MOVIX日吉津\" \"通常営業再開\") OR (\"MOVIX日吉津\" \"全シアター\")",
+                "status": "finished",
+                "total_ms": 15135,
+                "result_count": 4
+            }
+        ]
+    },
+    {
+        "run_at": "2026-03-02 23:54:46",
+        "total_ms": 422410,
+        "clips_processed": 10,
+        "credits_used": 0,
+        "tasks_finished": 0,
+        "stats_before": {
+            "total_credits": 18512,
+            "total_tasks_finished": 433
+        },
+        "stats_after": {
+            "total_credits": 18512,
+            "total_tasks_finished": 433
+        },
+        "clip_results": [
+            {
+                "clip_id": "36554",
+                "query": "\"習慣辞典\" OR \"やってよかった\" OR \"習慣事典\"",
+                "status": "finished",
+                "total_ms": 44378,
+                "result_count": 25
+            },
+            {
+                "clip_id": "36553",
+                "query": "(\"LiKEY\" \"BEAUTY\") OR (\"megu\" \"YUZUKO\") OR \"クリーミーリップティント\" OR \"ウォータリージューシープランパー\" OR \"LiKEY\" -\"asmi\"",
+                "status": "finished",
+                "total_ms": 44348,
+                "result_count": 25
+            },
+            {
+                "clip_id": "36552",
+                "query": "\"SDS\" OR \"SDS作成ツール\" OR \"SDS作成代行\" OR \"SDS管理\"",
+                "status": "finished",
+                "total_ms": 96838,
+                "result_count": 25
+            },
+            {
+                "clip_id": "36551",
+                "query": "(\"ナレソメ\" \"ルクア\") OR (\"ルクア\" \"トキメキシャッフル\")",
+                "status": "finished",
+                "total_ms": 33067,
+                "result_count": 1
+            },
+            {
+                "clip_id": "36550",
+                "query": "\"ランダバウト\" OR \"LANDABOUT\" OR (\"モンタン\" \"博多\") OR \"リノベーション協議会\" OR (\"montan\" \"博多\")",
+                "status": "finished",
+                "total_ms": 38987,
+                "result_count": 22
+            },
+            {
+                "clip_id": "36549",
+                "query": "(\"FLIE\" \"不動産\") OR \"スマビュー\" OR \"Smaview\" OR \"再生住宅パートナー\" OR \"リコシス\" -\"フライヤー\" -\"チラシ\" -\"時計\" -\"ファッション\" -\"楽曲\"",
+                "status": "finished",
+                "total_ms": 14764,
+                "result_count": 9
+            },
+            {
+                "clip_id": "36548",
+                "query": "\"再生住宅パートナー\" OR (\"フリエ\" \"不動産\") OR (\"FLIE\" \"不動産\") OR \"スマビュー\" OR \"Smaview\" -\"フライヤー\" -\"時計\" -\"チラシ\" -\"ファッション\" -\"楽曲\"",
+                "status": "finished",
+                "total_ms": 15440,
+                "result_count": 9
+            },
+            {
+                "clip_id": "36547",
+                "query": "\"ノーテッドコレクション\" OR (\"Noted\" \"Collection\" \"IHG\") OR \"ノ－テッドコレクション&trade;\" OR (\"Noted\" \"Collection&trade;\" \"IHG\") OR (\"IHGホテルズ＆リゾーツ、\" \"新たなプレミアム・コレクションブランド\" \"Noted\" \"Collection&trade;（ノ－テッドコレクション&trade;）を発表\")",
+                "status": "finished",
+                "total_ms": 32674,
+                "result_count": 25
+            },
+            {
+                "clip_id": "36546",
+                "query": "\"ナハト\" OR \"株式会社ナハト\" OR \"インフルエンサーマーケティング\" OR \"SNSマーケティング\" OR \"成果報酬型広告\"",
+                "status": "finished",
+                "total_ms": 62604,
+                "result_count": 25
+            },
+            {
+                "clip_id": "36545",
+                "query": "\"鉄コレポケット\" OR (\"鉄コレポケット\" \"トミーテック\")",
+                "status": "finished",
+                "total_ms": 38301,
+                "result_count": 25
+            }
+        ]
+    }
+]

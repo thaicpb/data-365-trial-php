@@ -1,0 +1,406 @@
+[
+    {
+        "run_at": "2026-03-03 00:20:56",
+        "total_ms": 4230646,
+        "clips_processed": 10,
+        "credits_used": 785,
+        "tasks_finished": 28,
+        "stats_before": {
+            "total_credits": 8766,
+            "total_tasks_finished": 164
+        },
+        "stats_after": {
+            "total_credits": 9551,
+            "total_tasks_finished": 192
+        },
+        "clip_results": [
+            {
+                "clip_id": "36554",
+                "keywords": [
+                    "習慣辞典",
+                    "やってよかった",
+                    "習慣事典"
+                ],
+                "status": "finished",
+                "total_ms": 383866,
+                "result_count": 73,
+                "keyword_results": [
+                    {
+                        "keyword": "習慣辞典",
+                        "status": "finished",
+                        "total_ms": 89768,
+                        "result_count": 25
+                    },
+                    {
+                        "keyword": "やってよかった",
+                        "status": "finished",
+                        "total_ms": 159413,
+                        "result_count": 25
+                    },
+                    {
+                        "keyword": "習慣事典",
+                        "status": "finished",
+                        "total_ms": 134684,
+                        "result_count": 24
+                    }
+                ]
+            },
+            {
+                "clip_id": "36553",
+                "keywords": [
+                    "LiKEY BEAUTY",
+                    "megu YUZUKO",
+                    "クリーミーリップティント",
+                    "ウォータリージューシープランパー",
+                    "LiKEY"
+                ],
+                "status": "finished",
+                "total_ms": 523976,
+                "result_count": 101,
+                "keyword_results": [
+                    {
+                        "keyword": "LiKEY BEAUTY",
+                        "status": "finished",
+                        "total_ms": 117418,
+                        "result_count": 25
+                    },
+                    {
+                        "keyword": "megu YUZUKO",
+                        "status": "finished",
+                        "total_ms": 66954,
+                        "result_count": 1
+                    },
+                    {
+                        "keyword": "クリーミーリップティント",
+                        "status": "finished",
+                        "total_ms": 129891,
+                        "result_count": 25
+                    },
+                    {
+                        "keyword": "ウォータリージューシープランパー",
+                        "status": "finished",
+                        "total_ms": 90364,
+                        "result_count": 25
+                    },
+                    {
+                        "keyword": "LiKEY",
+                        "status": "finished",
+                        "total_ms": 119350,
+                        "result_count": 25
+                    }
+                ]
+            },
+            {
+                "clip_id": "36552",
+                "keywords": [
+                    "SDS",
+                    "SDS作成ツール",
+                    "SDS作成代行",
+                    "SDS管理"
+                ],
+                "status": "finished",
+                "total_ms": 141152,
+                "result_count": 51,
+                "keyword_results": [
+                    {
+                        "keyword": "SDS",
+                        "status": "finished",
+                        "total_ms": 20583,
+                        "result_count": 25
+                    },
+                    {
+                        "keyword": "SDS作成ツール",
+                        "status": "finished",
+                        "total_ms": 18220,
+                        "result_count": 2
+                    },
+                    {
+                        "keyword": "SDS作成代行",
+                        "status": "finished",
+                        "total_ms": 20196,
+                        "result_count": 0
+                    },
+                    {
+                        "keyword": "SDS管理",
+                        "status": "finished",
+                        "total_ms": 82154,
+                        "result_count": 25
+                    }
+                ]
+            },
+            {
+                "clip_id": "36551",
+                "keywords": [
+                    "ナレソメ ルクア",
+                    "ルクア トキメキシャッフル"
+                ],
+                "status": "finished",
+                "total_ms": 108235,
+                "result_count": 11,
+                "keyword_results": [
+                    {
+                        "keyword": "ナレソメ ルクア",
+                        "status": "finished",
+                        "total_ms": 52156,
+                        "result_count": 1
+                    },
+                    {
+                        "keyword": "ルクア トキメキシャッフル",
+                        "status": "finished",
+                        "total_ms": 56078,
+                        "result_count": 10
+                    }
+                ]
+            },
+            {
+                "clip_id": "36550",
+                "keywords": [
+                    "ランダバウト",
+                    "LANDABOUT",
+                    "モンタン 博多",
+                    "リノベーション協議会",
+                    "montan 博多"
+                ],
+                "status": "finished",
+                "total_ms": 461751,
+                "result_count": 54,
+                "keyword_results": [
+                    {
+                        "keyword": "ランダバウト",
+                        "status": "finished",
+                        "total_ms": 81726,
+                        "result_count": 1
+                    },
+                    {
+                        "keyword": "LANDABOUT",
+                        "status": "finished",
+                        "total_ms": 136295,
+                        "result_count": 25
+                    },
+                    {
+                        "keyword": "モンタン 博多",
+                        "status": "finished",
+                        "total_ms": 86144,
+                        "result_count": 3
+                    },
+                    {
+                        "keyword": "リノベーション協議会",
+                        "status": "finished",
+                        "total_ms": 122140,
+                        "result_count": 25
+                    },
+                    {
+                        "keyword": "montan 博多",
+                        "status": "finished",
+                        "total_ms": 35445,
+                        "result_count": 0
+                    }
+                ]
+            },
+            {
+                "clip_id": "36549",
+                "keywords": [
+                    "FLIE 不動産",
+                    "スマビュー",
+                    "Smaview",
+                    "再生住宅パートナー",
+                    "リコシス"
+                ],
+                "status": "finished",
+                "total_ms": 330265,
+                "result_count": 9,
+                "keyword_results": [
+                    {
+                        "keyword": "FLIE 不動産",
+                        "status": "finished",
+                        "total_ms": 107581,
+                        "result_count": 2
+                    },
+                    {
+                        "keyword": "スマビュー",
+                        "status": "finished",
+                        "total_ms": 47349,
+                        "result_count": 0
+                    },
+                    {
+                        "keyword": "Smaview",
+                        "status": "finished",
+                        "total_ms": 43026,
+                        "result_count": 0
+                    },
+                    {
+                        "keyword": "再生住宅パートナー",
+                        "status": "finished",
+                        "total_ms": 50356,
+                        "result_count": 6
+                    },
+                    {
+                        "keyword": "リコシス",
+                        "status": "finished",
+                        "total_ms": 81954,
+                        "result_count": 1
+                    }
+                ]
+            },
+            {
+                "clip_id": "36548",
+                "keywords": [
+                    "再生住宅パートナー",
+                    "フリエ 不動産",
+                    "FLIE 不動産",
+                    "スマビュー",
+                    "Smaview"
+                ],
+                "status": "finished",
+                "total_ms": 367657,
+                "result_count": 13,
+                "keyword_results": [
+                    {
+                        "keyword": "再生住宅パートナー",
+                        "status": "finished",
+                        "total_ms": 68408,
+                        "result_count": 11
+                    },
+                    {
+                        "keyword": "フリエ 不動産",
+                        "status": "finished",
+                        "total_ms": 74260,
+                        "result_count": 1
+                    },
+                    {
+                        "keyword": "FLIE 不動産",
+                        "status": "finished",
+                        "total_ms": 97470,
+                        "result_count": 2
+                    },
+                    {
+                        "keyword": "スマビュー",
+                        "status": "finished",
+                        "total_ms": 59654,
+                        "result_count": 0
+                    },
+                    {
+                        "keyword": "Smaview",
+                        "status": "finished",
+                        "total_ms": 67865,
+                        "result_count": 0
+                    }
+                ]
+            },
+            {
+                "clip_id": "36547",
+                "keywords": [
+                    "ノーテッドコレクション",
+                    "Noted Collection IHG",
+                    "ノ－テッドコレクション&trade;",
+                    "Noted Collection&trade; IHG",
+                    "IHGホテルズ＆リゾーツ、 新たなプレミアム・コレクションブランド Noted Collection&trade;（ノ－テッドコレクション&trade;）を発表"
+                ],
+                "status": "finished",
+                "total_ms": 638646,
+                "result_count": 53,
+                "keyword_results": [
+                    {
+                        "keyword": "ノーテッドコレクション",
+                        "status": "finished",
+                        "total_ms": 97403,
+                        "result_count": 4
+                    },
+                    {
+                        "keyword": "Noted Collection IHG",
+                        "status": "finished",
+                        "total_ms": 133335,
+                        "result_count": 25
+                    },
+                    {
+                        "keyword": "ノ－テッドコレクション&trade;",
+                        "status": "finished",
+                        "total_ms": 87466,
+                        "result_count": 4
+                    },
+                    {
+                        "keyword": "Noted Collection&trade; IHG",
+                        "status": "finished",
+                        "total_ms": 201863,
+                        "result_count": 25
+                    },
+                    {
+                        "keyword": "IHGホテルズ＆リゾーツ、 新たなプレミアム・コレクションブランド Noted Collection&trade;（ノ－テッドコレクション&trade;）を発表",
+                        "status": "finished",
+                        "total_ms": 118579,
+                        "result_count": 0
+                    }
+                ]
+            },
+            {
+                "clip_id": "36546",
+                "keywords": [
+                    "ナハト",
+                    "株式会社ナハト",
+                    "インフルエンサーマーケティング",
+                    "SNSマーケティング",
+                    "成果報酬型広告"
+                ],
+                "status": "finished",
+                "total_ms": 1016325,
+                "result_count": 106,
+                "keyword_results": [
+                    {
+                        "keyword": "ナハト",
+                        "status": "finished",
+                        "total_ms": 315814,
+                        "result_count": 25
+                    },
+                    {
+                        "keyword": "株式会社ナハト",
+                        "status": "finished",
+                        "total_ms": 228869,
+                        "result_count": 9
+                    },
+                    {
+                        "keyword": "インフルエンサーマーケティング",
+                        "status": "finished",
+                        "total_ms": 132293,
+                        "result_count": 25
+                    },
+                    {
+                        "keyword": "SNSマーケティング",
+                        "status": "finished",
+                        "total_ms": 193180,
+                        "result_count": 25
+                    },
+                    {
+                        "keyword": "成果報酬型広告",
+                        "status": "finished",
+                        "total_ms": 146169,
+                        "result_count": 25
+                    }
+                ]
+            },
+            {
+                "clip_id": "36545",
+                "keywords": [
+                    "鉄コレポケット",
+                    "鉄コレポケット トミーテック"
+                ],
+                "status": "finished",
+                "total_ms": 255426,
+                "result_count": 19,
+                "keyword_results": [
+                    {
+                        "keyword": "鉄コレポケット",
+                        "status": "finished",
+                        "total_ms": 131837,
+                        "result_count": 14
+                    },
+                    {
+                        "keyword": "鉄コレポケット トミーテック",
+                        "status": "finished",
+                        "total_ms": 123589,
+                        "result_count": 10
+                    }
+                ]
+            }
+        ]
+    }
+]

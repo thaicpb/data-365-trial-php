@@ -21,15 +21,25 @@
         "x:all":      "php src/x/search.php --all",
         "x:all:skip": "php src/x/search.php --all --skip-post-api",
 
-        "instagram":          "php src/instagram/search.php",
-        "instagram:skip":     "php src/instagram/search.php --skip-post-api",
-        "instagram:all":      "php src/instagram/search.php --all",
-        "instagram:all:skip": "php src/instagram/search.php --all --skip-post-api",
+        "instagram":                   "php src/instagram/search.php",
+        "instagram:skip":              "php src/instagram/search.php --skip-post-api",
+        "instagram:all":               "php src/instagram/search.php --all",
+        "instagram:all:skip":          "php src/instagram/search.php --all --skip-post-api",
 
-        "tiktok":          "php src/tiktok/search.php",
-        "tiktok:skip":     "php src/tiktok/search.php --skip-post-api",
-        "tiktok:all":      "php src/tiktok/search.php --all",
-        "tiktok:all:skip": "php src/tiktok/search.php --all --skip-post-api",
+        "instagram:hashtag":           "php src/instagram/search_hashtag.php",
+        "instagram:hashtag:skip":      "php src/instagram/search_hashtag.php --skip-post-api",
+        "instagram:hashtag:all":       "php src/instagram/search_hashtag.php --all",
+        "instagram:hashtag:all:skip":  "php src/instagram/search_hashtag.php --all --skip-post-api",
+
+        "tiktok":                   "php src/tiktok/search.php",
+        "tiktok:skip":              "php src/tiktok/search.php --skip-post-api",
+        "tiktok:all":               "php src/tiktok/search.php --all",
+        "tiktok:all:skip":          "php src/tiktok/search.php --all --skip-post-api",
+
+        "tiktok:hashtag":           "php src/tiktok/search_hashtag.php",
+        "tiktok:hashtag:skip":      "php src/tiktok/search_hashtag.php --skip-post-api",
+        "tiktok:hashtag:all":       "php src/tiktok/search_hashtag.php --all",
+        "tiktok:hashtag:all:skip":  "php src/tiktok/search_hashtag.php --all --skip-post-api",
 
         "all":      "bash -c 'php src/x/search.php --all & php src/facebook/search.php --all & php src/instagram/search.php --all & php src/tiktok/search.php --all & wait'",
         "all:skip": "bash -c 'php src/x/search.php --all --skip-post-api & php src/facebook/search.php --all --skip-post-api & php src/instagram/search.php --all --skip-post-api & php src/tiktok/search.php --all --skip-post-api & wait'",

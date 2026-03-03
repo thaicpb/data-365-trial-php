@@ -223,7 +223,7 @@ function callApi2CheckStatus(array $queryParams): string
 
         if ($status === 'created' || $status === 'pending') {
             $apiCallNumber++;
-            sleep(1);
+            sleep(5);
             continue;
         }
 
@@ -268,21 +268,8 @@ function callApi4FetchItems(array $queryParams): void
 // Log file — all echo output is written to file instead of screen
 // ---------------------------------------------------------------------------
 
-$runDir  = __DIR__ . '/results/' . date('Ymd_His');
+$runDir = __DIR__ . '/results/' . date('Ymd_His');
 @mkdir($runDir, 0755, true);
-$logPath = $runDir . '/run.log';
-$logFh   = fopen($logPath, 'w');
-
-ob_start(function (string $buffer) use ($logFh): string {
-    fwrite($logFh, $buffer);
-    return '';
-});
-
-register_shutdown_function(function () use ($logFh, $logPath): void {
-    ob_end_flush();
-    fclose($logFh);
-    fwrite(STDOUT, "Log: {$logPath}\n");
-});
 
 // ---------------------------------------------------------------------------
 // Main
@@ -309,17 +296,20 @@ $statsBefore  = fetchStatsSnapshot($accessToken, 'instagram');
 $clipResults  = [];
 
 foreach ($clips as $clip) {
-    $clipId = $clip['id'];
+    $clipId         = $clip['id'];
+    $clipStartedAt  = date('Y-m-d H:i:s');
+    $clipTotalStart = microtime(true);
+    $allPosts       = [];
+    $keywordResults = [];
+
+    echo "\n" . str_repeat('=', 60) . "\n";
+    echo "Clip #{$clipId} | Keywords: " . implode(', ', $clip['keywords']) . "\n";
+    echo str_repeat('=', 60) . "\n";
 
     foreach ($clip['keywords'] as $keyword) {
-        echo "\n" . str_repeat('=', 60) . "\n";
-        echo "Clip #{$clipId} | Keyword: {$keyword}\n";
-        echo str_repeat('=', 60) . "\n";
+        echo "\n  [Keyword: {$keyword}]\n";
 
-        $httpStats = [
-            'result' => null,
-        ];
-
+        $httpStats    = ['result' => null];
         $updateParams = [
             'access_token'  => $accessToken,
             'keywords'      => $keyword,
@@ -327,52 +317,54 @@ foreach ($clips as $clip) {
             'load_comments' => 'false',
             'load_replies'  => 'false',
         ];
-
         $statusParams = ['access_token' => $accessToken, 'keywords' => $keyword];
-
-        $itemsParams = [
+        $itemsParams  = [
             'access_token' => $accessToken,
             'keywords'     => $keyword,
             'order_by'     => 'id_desc',
             'max_posts'    => 100,
         ];
-
-        $startedAt  = date('Y-m-d H:i:s');
-        $totalStart = microtime(true);
-        $clipStatus = 'error';
+        $kwStart  = microtime(true);
+        $kwStatus = 'error';
 
         try {
             if (!$skipPostApi) {
                 callApi1PostUpdate($updateParams);
             } else {
-                echo "Skipping API 1 (post update) due to --skip-post-api flag.\n";
+                echo "  Skipping API 1 (post update) due to --skip-post-api flag.\n";
             }
-
-            $clipStatus = callApi2CheckStatus($statusParams);
-            if ($clipStatus !== 'finished') {
-                continue;
+            $kwStatus = callApi2CheckStatus($statusParams);
+            if ($kwStatus === 'finished') {
+                $hasPosts = callApi3CheckTaskDetail($statusParams);
+                if ($hasPosts) {
+                    callApi4FetchItems($itemsParams);
+                } else {
+                    echo "  No posts found for keyword: {$keyword}. Skipping API 4.\n";
+                }
             }
-
-            $hasPosts = callApi3CheckTaskDetail($statusParams);
-            if (!$hasPosts) {
-                echo "No posts found for keyword: {$keyword}. Skipping API 4.\n";
-                continue;
-            }
-
-            callApi4FetchItems($itemsParams);
         } catch (RuntimeException $e) {
             fwrite(STDERR, "\033[31mError [#{$clipId}: {$keyword}]:\033[0m " . $e->getMessage() . "\n");
         } finally {
-            $totalMs   = (int) round((microtime(true) - $totalStart) * 1000);
-            $logParams = array_diff_key($updateParams, ['access_token' => '']);
-            writeConsolidatedResult(
-                $httpStats, $logParams, 'instagram', $clipId, $keyword,
-                $startedAt, $totalMs, $runDir
-            );
-            $clipResults[] = ['clip_id' => $clipId, 'keyword' => $keyword, 'status' => $clipStatus, 'total_ms' => $totalMs];
-            ob_flush();
+            $kwMs = (int) round((microtime(true) - $kwStart) * 1000);
+            foreach ($httpStats['result'] ?? [] as $post) {
+                $allPosts[$post['id']] = $post;
+            }
+            $keywordResults[] = ['keyword' => $keyword, 'status' => $kwStatus, 'total_ms' => $kwMs, 'result_count' => count($httpStats['result'] ?? [])];
         }
     }
+
+    $clipTotalMs = (int) round((microtime(true) - $clipTotalStart) * 1000);
+    $mergedPosts = array_values($allPosts);
+    $httpStats   = ['result' => $mergedPosts];
+    $clipStatus  = count(array_filter($keywordResults, fn($r) => $r['status'] === 'finished')) > 0 ? 'finished' : 'error';
+    $logParams   = ['keywords' => $clip['keywords'], 'max_posts' => 100];
+
+    echo "  → Merged " . count($mergedPosts) . " posts from " . count($clip['keywords']) . " keyword(s)\n";
+    writeConsolidatedResult(
+        $httpStats, $logParams, 'instagram', $clipId, implode(', ', $clip['keywords']),
+        $clipStartedAt, $clipTotalMs, $runDir
+    );
+    $clipResults[] = ['clip_id' => $clipId, 'keywords' => $clip['keywords'], 'status' => $clipStatus, 'total_ms' => $clipTotalMs, 'result_count' => count($mergedPosts), 'keyword_results' => $keywordResults];
 }
 
 $batchTotalMs = (int) round((microtime(true) - $batchStart) * 1000);
@@ -391,3 +383,16 @@ appendUsageRecord('instagram', [
 ]);
 echo "Credits used this batch: {$creditsUsed} (tasks: {$tasksFinished})\n";
 echo "Usage appended to usages/instagram_api_usage.json\n";
+file_put_contents(
+    $runDir . '/summary.json',
+    json_encode([
+        'platform'             => 'instagram',
+        'run_at'               => $batchStartAt,
+        'total_ms'             => $batchTotalMs,
+        'clips_processed'      => count($clipResults),
+        'total_credits_used'   => $creditsUsed,
+        'total_tasks_finished' => $tasksFinished,
+        'clip_results'         => $clipResults,
+    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+);
+echo "Summary saved to summary.json\n";

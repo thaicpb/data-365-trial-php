@@ -223,7 +223,7 @@ function callApi2CheckStatus(string $basePath, array $commonQueryParams): string
 
         if ($status === 'created' || $status === 'pending') {
             $apiCallNumber++;
-            sleep(1);
+            sleep(5);
             continue;
         }
 
@@ -260,21 +260,8 @@ function callApi3FetchPosts(string $basePath, array $commonQueryParams): void
 // Log file — all echo output is written to file instead of screen
 // ---------------------------------------------------------------------------
 
-$runDir  = __DIR__ . '/results/' . date('Ymd_His');
+$runDir = __DIR__ . '/results/' . date('Ymd_His');
 @mkdir($runDir, 0755, true);
-$logPath = $runDir . '/run.log';
-$logFh   = fopen($logPath, 'w');
-
-ob_start(function (string $buffer) use ($logFh): string {
-    fwrite($logFh, $buffer);
-    return '';
-});
-
-register_shutdown_function(function () use ($logFh, $logPath): void {
-    ob_end_flush();
-    fclose($logFh);
-    fwrite(STDOUT, "Log: {$logPath}\n");
-});
 
 // ---------------------------------------------------------------------------
 // Main
@@ -301,17 +288,20 @@ $statsBefore  = fetchStatsSnapshot($accessToken, 'facebook');
 $clipResults  = [];
 
 foreach ($clips as $clip) {
-    $clipId = $clip['id'];
+    $clipId         = $clip['id'];
+    $clipStartedAt  = date('Y-m-d H:i:s');
+    $clipTotalStart = microtime(true);
+    $allPosts       = [];
+    $keywordResults = [];
+
+    echo "\n" . str_repeat('=', 60) . "\n";
+    echo "Clip #{$clipId} | Keywords: " . implode(', ', $clip['keywords']) . "\n";
+    echo str_repeat('=', 60) . "\n";
 
     foreach ($clip['keywords'] as $keyword) {
-        echo "\n" . str_repeat('=', 60) . "\n";
-        echo "Clip #{$clipId} | Keyword: {$keyword}\n";
-        echo str_repeat('=', 60) . "\n";
+        echo "\n  [Keyword: {$keyword}]\n";
 
-        $httpStats = [
-            'result' => null,
-        ];
-
+        $httpStats         = ['result' => null];
         $basePath          = 'https://api.data365.co/v1.1/facebook/search/' . rawurlencode($keyword) . '/posts/latest';
         $commonQueryParams = [
             'access_token' => $accessToken,
@@ -319,34 +309,42 @@ foreach ($clips as $clip) {
             'from_date'    => date('Y-m-d', strtotime('-1 month')),
             'to_date'      => date('Y-m-d', strtotime('now')),
         ];
-        $startedAt         = date('Y-m-d H:i:s');
-        $totalStart        = microtime(true);
-        $clipStatus        = 'error';
+        $kwStart  = microtime(true);
+        $kwStatus = 'error';
 
         try {
             if (!$skipPostApi) {
                 callApi1PostUpdate($basePath, $commonQueryParams);
             } else {
-                echo "Skipping API 1 (post update) due to --skip-post-api flag.\n";
+                echo "  Skipping API 1 (post update) due to --skip-post-api flag.\n";
             }
-
-            $clipStatus = callApi2CheckStatus($basePath, $commonQueryParams);
-            if ($clipStatus === 'finished') {
+            $kwStatus = callApi2CheckStatus($basePath, $commonQueryParams);
+            if ($kwStatus === 'finished') {
                 callApi3FetchPosts($basePath, $commonQueryParams);
             }
         } catch (RuntimeException $e) {
             fwrite(STDERR, "\033[31mError [#{$clipId}: {$keyword}]:\033[0m " . $e->getMessage() . "\n");
         } finally {
-            $totalMs   = (int) round((microtime(true) - $totalStart) * 1000);
-            $logParams = ['keywords' => $keyword, 'search_type' => 'latest', 'max_posts' => 100];
-            writeConsolidatedResult(
-                $httpStats, $logParams, 'facebook', $clipId, $keyword,
-                $startedAt, $totalMs, $runDir
-            );
-            $clipResults[] = ['clip_id' => $clipId, 'keyword' => $keyword, 'status' => $clipStatus, 'total_ms' => $totalMs];
-            ob_flush();
+            $kwMs = (int) round((microtime(true) - $kwStart) * 1000);
+            foreach ($httpStats['result'] ?? [] as $post) {
+                $allPosts[$post['id']] = $post;
+            }
+            $keywordResults[] = ['keyword' => $keyword, 'status' => $kwStatus, 'total_ms' => $kwMs, 'result_count' => count($httpStats['result'] ?? [])];
         }
     }
+
+    $clipTotalMs = (int) round((microtime(true) - $clipTotalStart) * 1000);
+    $mergedPosts = array_values($allPosts);
+    $httpStats   = ['result' => $mergedPosts];
+    $clipStatus  = count(array_filter($keywordResults, fn($r) => $r['status'] === 'finished')) > 0 ? 'finished' : 'error';
+    $logParams   = ['keywords' => $clip['keywords'], 'search_type' => 'latest', 'max_posts' => 100];
+
+    echo "  → Merged " . count($mergedPosts) . " posts from " . count($clip['keywords']) . " keyword(s)\n";
+    writeConsolidatedResult(
+        $httpStats, $logParams, 'facebook', $clipId, implode(', ', $clip['keywords']),
+        $clipStartedAt, $clipTotalMs, $runDir
+    );
+    $clipResults[] = ['clip_id' => $clipId, 'keywords' => $clip['keywords'], 'status' => $clipStatus, 'total_ms' => $clipTotalMs, 'result_count' => count($mergedPosts), 'keyword_results' => $keywordResults];
 }
 
 $batchTotalMs = (int) round((microtime(true) - $batchStart) * 1000);
@@ -365,3 +363,16 @@ appendUsageRecord('facebook', [
 ]);
 echo "Credits used this batch: {$creditsUsed} (tasks: {$tasksFinished})\n";
 echo "Usage appended to usages/facebook_api_usage.json\n";
+file_put_contents(
+    $runDir . '/summary.json',
+    json_encode([
+        'platform'             => 'facebook',
+        'run_at'               => $batchStartAt,
+        'total_ms'             => $batchTotalMs,
+        'clips_processed'      => count($clipResults),
+        'total_credits_used'   => $creditsUsed,
+        'total_tasks_finished' => $tasksFinished,
+        'clip_results'         => $clipResults,
+    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+);
+echo "Summary saved to summary.json\n";
